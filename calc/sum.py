@@ -10,12 +10,9 @@ data = [
 ]
 
 inputs = ["5,3", "2,4", "5,9", "0,0", "100,100"]
+expect = [8, 6, 14, 0, 200]
 
-for input in inputs:
-    operator = Operator(data, input)
-    operator.execute(data)
-    print(f"Input: {input} -> Output: {operator.memory['C']}")
-
+Operator.show_result(data, inputs, expect, "A")
 
 # ====================== EXPLICAÇÃO ======================
 # O código acima é uma operação de soma,

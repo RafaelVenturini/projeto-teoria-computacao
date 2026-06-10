@@ -52,3 +52,13 @@ class Operator:
                     else SUB(self.memory[mem_idx])
                 )
                 idx = go_to
+
+    def show_result(self, data, memory_index, inputs, expect):
+        for input, exp in zip(inputs, expect):
+            operator = Operator(data, input)
+            operator.execute(data)
+            print(
+                f"Input: {input} -> Output: {operator.memory[memory_index]} (ok: {exp == operator.memory[memory_index]})"
+            )
+            print(f"Memory: {operator.memory}")
+            print("-" * 40)
